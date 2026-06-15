@@ -1,0 +1,6 @@
+{
+  "name": "Smart Guard",
+  "description": "Next-gen circular geofencing, GPS active guards tracking, optical QR patrol scanner, periodic wellness alarms, and supervisor command MVP.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

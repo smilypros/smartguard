@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about application users, security guards, and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase UID for this user." },
+        "email": { "type": "string", "description": "The email address of the user." },
+        "displayName": { "type": "string", "description": "The full name of the user." },
+        "role": { "type": "string", "enum": ["admin", "guard"], "description": "The access control role." },
+        "status": { "type": "string", "enum": ["online", "offline"], "description": "Current status of the guard." },
+        "siteId": { "type": "string", "description": "Optional assigned site ID for security guards." },
+        "siteName": { "type": "string", "description": "The name of the assigned site." },
+        "phoneNumber": { "type": "string", "description": "Contact phone number." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp." },
+        "lastActive": { "type": "string", "format": "date-time", "description": "Last activity timestamp." },
+        "latitude": { "type": "number", "description": "Last known GPS latitude." },
+        "longitude": { "type": "number", "description": "Last known GPS longitude." }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "Site": {
+      "title": "Site Location / Geofence",
+      "description": "Physical sites monitored by guards, featuring geofence boundaries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Uniquely generated site ID." },
+        "name": { "type": "string", "description": "The name of the site." },
+        "address": { "type": "string", "description": "Physical street address." },
+        "latitude": { "type": "number", "description": "Latitude of the center of the geofence." },
+        "longitude": { "type": "number", "description": "Longitude of the center of the geofence." },
+        "radius": { "type": "number", "description": "Radius of the circular geofence boundary in meters." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp." },
+        "checkpoints": { "type": "array", "description": "A list of strings representing QR checkpoints at the site." }
+      },
+      "required": ["id", "name", "latitude", "longitude", "radius", "createdAt"]
+    },
+    "Checkin": {
+      "title": "Guard Attendance Check-in",
+      "description": "Tracks historical guard check-ins at security sites with coordinates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique check-in ID." },
+        "guardId": { "type": "string", "description": "The user ID of the guard checking in." },
+        "guardName": { "type": "string", "description": "The display name of the guard." },
+        "siteId": { "type": "string", "description": "The site ID being checked into." },
+        "siteName": { "type": "string", "description": "The name of the site." },
+        "checkInTime": { "type": "string", "format": "date-time", "description": "Check-in timestamp." },
+        "checkOutTime": { "type": "string", "format": "date-time", "description": "Check-out timestamp (null if still active)." },
+        "status": { "type": "string", "enum": ["inside", "outside"], "description": "Determines if guard was inside the geofence at checkin." },
+        "latitude": { "type": "number", "description": "The check-in GPS latitude." },
+        "longitude": { "type": "number", "description": "The check-in GPS longitude." }
+      },
+      "required": ["id", "guardId", "guardName", "siteId", "siteName", "checkInTime", "status", "latitude", "longitude"]
+    },
+    "Alert": {
+      "title": "Security Emergency Alert",
+      "description": "Alert records representing active SOS runs, geofence breaches, or missed wellness checks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "guardId": { "type": "string" },
+        "guardName": { "type": "string" },
+        "siteId": { "type": "string" },
+        "siteName": { "type": "string" },
+        "type": { "type": "string", "enum": ["sos", "geofence_violation", "missed_wellness"] },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "resolvedBy": { "type": "string" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "guardId", "guardName", "type", "status", "createdAt"]
+    },
+    "Patrol": {
+      "title": "Guard Patrol",
+      "description": "Historical record of patrols scanned by security guards targeting scheduled checkpoints.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "guardId": { "type": "string" },
+        "guardName": { "type": "string" },
+        "siteId": { "type": "string" },
+        "siteName": { "type": "string" },
+        "status": { "type": "string", "enum": ["started", "completed"] },
+        "scannedCheckpoints": { "type": "array", "description": "A list of checkpoint names successfully scanned." },
+        "totalCheckpointsCount": { "type": "number", "description": "Total checkpoints at the site." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "guardId", "guardName", "siteId", "siteName", "status", "scannedCheckpoints", "totalCheckpointsCount", "createdAt"]
+    },
+    "WellnessCheck": {
+      "title": "Guard Wellness Check",
+      "description": "Records representing periodic wellness requests and guard confirmation loops.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "guardId": { "type": "string" },
+        "guardName": { "type": "string" },
+        "siteId": { "type": "string" },
+        "siteName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "missed"] },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "confirmedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "guardId", "guardName", "siteId", "siteName", "status", "requestedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection partitioned by userId."
+    },
+    "/sites/{siteId}": {
+      "schema": "Site",
+      "description": "Configured security sites/locations with geofences."
+    },
+    "/checkins/{checkinId}": {
+      "schema": "Checkin",
+      "description": "Guard checkins."
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Incident alerts and SOS triggers."
+    },
+    "/patrols/{patrolId}": {
+      "schema": "Patrol",
+      "description": "Patrol tracking transcripts."
+    },
+    "/wellness_checks/{wellnessId}": {
+      "schema": "WellnessCheck",
+      "description": "Wellness checks issued and resolved."
+    }
+  }
+}
