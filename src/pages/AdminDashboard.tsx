@@ -15,6 +15,7 @@ import {
 } from "firebase/firestore";
 import { db, handleFirestoreError, OperationType } from "../firebase";
 import { UserProfile, SecuritySite, SecurityAlert, AttendanceCheckin, SitePatrol } from "../types";
+import { ZimbabweSiteOnboardingModal } from "../components/ZimbabweSiteOnboardingModal";
 import { 
   Users, 
   MapPin, 
@@ -66,6 +67,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
   // UI Panels
   const [activeSubTab, setActiveSubTab] = useState<"summary" | "map" | "guards" | "sites" | "alerts" | "reports">("summary");
   const [showAddSiteModal, setShowAddSiteModal] = useState(false);
+  const [showZimbabweOnboarding, setShowZimbabweOnboarding] = useState(false);
   const [showAddGuardModal, setShowAddGuardModal] = useState(false);
   const [resolvingAlertId, setResolvingAlertId] = useState<string | null>(null);
   const [resolveNotes, setResolveNotes] = useState("");
@@ -838,6 +840,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
                 </div>
               </div>
 
+              {/* Zimbabwe Onboarding Wizard Card */}
+              <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 text-white p-5 rounded-2xl border border-slate-800 shadow-lg relative overflow-hidden">
+                <div className="absolute right-0 bottom-0 translate-x-4 translate-y-4 w-28 h-28 bg-emerald-500/10 rounded-full blur-2xl"></div>
+                <div className="relative z-10 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <div className="bg-emerald-600/20 text-emerald-400 p-1.5 rounded-lg border border-emerald-500/30">
+                      <Sparkles className="w-4 h-4 text-emerald-300" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-emerald-400 font-bold font-mono tracking-widest uppercase block">Regulatory Helper</span>
+                      <h4 className="font-extrabold text-sm tracking-tight text-white">Zimbabwe Onboarding Wizard</h4>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-300 leading-relaxed font-semibold">
+                    Our dynamic step-by-step wizard is customized for physical stations in Zimbabwe cities. Establishes circular geofences and snaps guardian sentinel profiles in minutes.
+                  </p>
+                  <button
+                    onClick={() => setShowZimbabweOnboarding(true)}
+                    className="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow cursor-pointer transition-all duration-150 text-center block active:scale-[0.98]"
+                  >
+                    Launch Onboarding Wizard
+                  </button>
+                </div>
+              </div>
+
             </div>
           </div>
         )}
@@ -999,18 +1026,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
         {/* 4. SITE GEOFENCE MANAGEMENT */}
         {activeSubTab === "sites" && (
           <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold text-gray-800">Security Stations (Geofence Circles)</h2>
                 <p className="text-xs text-gray-500 mt-0.5">Deconstruct physical sites, overlay circular parameters in meters, and manage QR checkpoints.</p>
               </div>
 
-              <button
-                onClick={() => setShowAddSiteModal(true)}
-                className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4.5 py-2.5 rounded-xl cursor-pointer shadow transition-all duration-150 active:scale-95"
-              >
-                <Plus className="w-4.5 h-4.5" /> Establish Guard Station
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setShowZimbabweOnboarding(true)}
+                  className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-xs font-bold px-4.5 py-2.5 rounded-xl shadow-md shadow-emerald-500/10 cursor-pointer transition-all duration-150 active:scale-95"
+                >
+                  <Sparkles className="w-4 h-4 text-emerald-100" /> Zimbabwe Onboarding Wizard
+                </button>
+                <button
+                  onClick={() => setShowAddSiteModal(true)}
+                  className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4.5 py-2.5 rounded-xl cursor-pointer shadow transition-all duration-150 active:scale-95"
+                >
+                  <Plus className="w-4.5 h-4.5" /> Establish Guard Station
+                </button>
+              </div>
             </div>
 
             {sites.length === 0 ? (
@@ -1859,6 +1894,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
           </div>
         </div>
       )}
+
+      {/* ZIMBABWE SITE ONBOARDING WIZARD */}
+      <ZimbabweSiteOnboardingModal
+        isOpen={showZimbabweOnboarding}
+        onClose={() => setShowZimbabweOnboarding(false)}
+        sites={sites}
+        guards={guards}
+        isLocalStorageMode={isLocalStorageMode}
+        onOnboardComplete={() => {
+          // Triggering a minor dashboard message can also be done but onSnapshot does everything live!
+        }}
+      />
 
     </div>
   );
