@@ -200,7 +200,8 @@ export const GuardDashboard: React.FC<GuardDashboardProps> = ({ isSandbox = fals
         } else {
           try {
             // First check if a live alert exists to avoid duplicate entries
-            const snap = await getDocs(collection(db, "alerts"));
+            const q = query(collection(db, "alerts"), where("guardId", "==", userProfile.uid));
+            const snap = await getDocs(q);
             let isDuplicate = false;
             snap.forEach((d) => {
               const data = d.data();

@@ -1552,7 +1552,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
 
       {/* MODAL: ESTABLISH STATION */}
       {showAddSiteModal && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[10000] flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-gray-250 w-full max-w-lg shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
@@ -1660,7 +1660,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
 
       {/* MODAL: REGISTER NODE PROFILE */}
       {showAddGuardModal && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[10000] flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-gray-255 w-full max-w-md shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2">
@@ -1747,7 +1747,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
 
       {/* MODAL: ADDRESS ACTIVE ALERT */}
       {resolvingAlertId && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[10000] flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl border border-gray-250 w-full max-w-sm shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="bg-slate-900 text-white p-5 flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2 text-rose-450 font-bold text-sm">
@@ -1801,7 +1801,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isSandbox = fals
 
       {/* 5. QR CODE PREVIEW AND EXPORT MODAL */}
       {showQRModal && qrModalData && (
-        <div id="qr-modal" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div id="qr-modal" className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
           <div className="bg-white rounded-2xl max-w-md w-full border border-gray-200 shadow-2xl overflow-hidden flex flex-col">
             
             {/* Modal Header */}

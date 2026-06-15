@@ -291,7 +291,7 @@ export const ZimbabweSiteOnboardingModal: React.FC<ZimbabweSiteOnboardingModalPr
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-[10000] flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl border border-slate-200 w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col relative animate-in fade-in zoom-in-95 duration-200 max-h-[90vh]">
         
         {/* Banner with Zimbabwe flag styling touch / gold details */}
